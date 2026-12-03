@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gawa tayo ng Resume</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#e9ecff;--o1:#a78bfa;--o2:#67e8f9;--o3:#f9a8d4;--gl:rgba(255,255,255,.5);--gb:rgba(255,255,255,.75);--fg:#17172b;--mut:#55557a;--line:rgba(23,23,43,.3);--err:#c0262d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a18;--o1:#6d4aff;--o2:#0ea5c6;--o3:#c026d3;--gl:rgba(255,255,255,.07);--gb:rgba(255,255,255,.18);--fg:#f4f4ff;--mut:#a9a9cc;--line:rgba(255,255,255,.35);--err:#ff9aa2}}
+:root[data-theme="dark"]{--bg:#0a0a18;--o1:#6d4aff;--o2:#0ea5c6;--o3:#c026d3;--gl:rgba(255,255,255,.07);--gb:rgba(255,255,255,.18);--fg:#f4f4ff;--mut:#a9a9cc;--line:rgba(255,255,255,.35);--err:#ff9aa2}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:17px/1.55 "Poppins",-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+.o{position:fixed;border-radius:50%;filter:blur(90px);opacity:.75;animation:fl 18s ease-in-out infinite alternate;z-index:0}
+.o1{width:46vmax;height:46vmax;background:var(--o1);top:-14vmax;left:-10vmax}
+.o2{width:40vmax;height:40vmax;background:var(--o2);bottom:-12vmax;right:-8vmax;animation-delay:-6s}
+.o3{width:28vmax;height:28vmax;background:var(--o3);top:42%;left:48%;animation-delay:-11s}
+@keyframes fl{to{transform:translate(8vmax,6vmax) scale(1.18)}}
+.wrap{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;max-width:580px;margin:0 auto;padding:24px 16px}
+.card{background:var(--gl);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);border:1px solid var(--gb);border-radius:28px;padding:30px 26px;box-shadow:0 24px 70px rgba(0,0,0,.2);animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.bar{height:4px;border-radius:4px;background:var(--gb);margin-bottom:22px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#7c5cff,#22d3ee);transition:width .5s}
+.stg{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+h1{font-size:27px;line-height:1.25;font-weight:600;margin:0 0 8px}
+.hint{color:var(--mut);margin:0 0 26px;font-size:15px}
+.f{margin-bottom:20px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:2px}
+input,textarea{width:100%;font:inherit;font-size:20px;color:var(--fg);background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:8px 0;outline:none;transition:border-color .2s}
+textarea{resize:vertical;min-height:90px}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.6}
+input:focus,textarea:focus{border-bottom-color:#7c5cff}
+.er{color:var(--err);font-size:14px;margin:-12px 0 14px}
+.row{display:flex;gap:12px;margin-top:28px;align-items:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:999px;padding:13px 30px;border:1px solid var(--gb);background:var(--gl);color:var(--fg);transition:transform .15s,box-shadow .2s}
+button:hover{transform:translateY(-1px)}
+button.p{background:linear-gradient(135deg,#7c5cff,#22d3ee);border:0;color:#fff;font-weight:500;box-shadow:0 8px 24px rgba(124,92,255,.4)}
+button.g{border:0;background:none;color:var(--mut);padding-left:4px}
+.yn{display:flex;gap:12px}.yn button{flex:1;font-size:19px;padding:16px}
+.c{display:block;width:100%;text-align:left;margin-bottom:10px;border-radius:18px;padding:15px 20px}
+.c.on{border-color:#7c5cff;box-shadow:0 0 0 2px rgba(124,92,255,.45)}
+pre{white-space:pre-wrap;word-break:break-word;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--gb);padding:16px;border-radius:16px;max-height:44vh;overflow:auto;margin:0}
+.ok{color:var(--mut);font-size:14px;margin-top:12px;min-height:20px}
+@media (max-width:480px){body{font-size:16px}.wrap{padding:14px 12px}.card{padding:24px 18px;border-radius:24px}h1{font-size:23px}input,textarea{font-size:18px}.row{flex-direction:column-reverse;align-items:stretch}.row button{width:100%}.yn button{font-size:17px}.c{padding:14px 16px}}
+@media (prefers-reduced-motion:reduce){.o,.card{animation:none}}
+</style>
+</head>
+<body>
+<div class="o o1"></div><div class="o o2"></div><div class="o o3"></div>
+<div class="wrap"><div class="card"><div class="bar"><i id="pb"></i></div><div id="app"></div></div></div>
+<script>
+var MO=["january","february","march","april","may","june","july","august","september","october","november","december"];
+var STG=["Tungkol sa iyo","Contact","Trabahong gusto","Work experience","Pag-aaral","Skills","Review"];
+var LV=[["elem","elementary","Elementary","grade"],["hs","high school","High school","grade"],["col","college","College","year level"]];
+var S={a:{},work:[],edu:{},wi:0},cur="welcome",hist=[],SC={};
+function f(k,l,o){o=o||{};o.k=k;o.l=l;return o}
+function R(k,l,ph,o){o=o||{};o.req=1;o.ph=ph;return f(k,l,o)}
+SC.welcome={st:0,wel:1,t:"Gumawa ng resume",h:"",nx:"name"};
+SC.name={st:0,t:"Ano ang buong pangalan mo?",h:"Ito ang ilalagay sa resume mo.",fs:[R("name","Buong pangalan","Maria Santos")],nx:"age"};
+SC.age={st:0,t:"Ilang taon ka na?",h:"",fs:[R("age","Edad","25",{type:"number",v:"age"})],nx:"bday"};
+SC.bday={st:0,t:"Kailan ang birthday mo?",h:"I-type ito ng ganito: August 1, 2003",fs:[R("bday","Birthday","August 1, 2003",{v:"bday"})],nx:"contact"};
+SC.contact={st:1,t:"Paano ka namin ma-contact?",h:"Ilalagay ito sa taas ng resume mo.",fs:[R("email","Email","maria@email.com",{type:"email",v:"email"}),R("phone","Phone number","+1 555 123 4567")],nx:"loc"};
+SC.loc={st:1,t:"Saan ka nakatira?",h:"",fs:[R("loc","Lungsod at bansa","Austin, USA"),R("nat","Nasyonalidad","American")],nx:"role"};
+SC.role={st:2,t:"Anong trabaho ang ina-apply-an mo?",h:"Para maayos ang resume ayon sa trabahong gusto mo.",fs:[R("role","Trabaho","Marketing Assistant")],nx:"level"};
+SC.level={st:2,t:"Gaano ka na katagal nagtatrabaho?",h:"Pumili ng pinakamalapit.",ch:"level",opts:["Bago pa lang / fresh graduate","Junior (1–3 taon)","Mid-level (3–7 taon)","Senior (7+ taon)","Manager o mas mataas"],nx:"work_has"};
+SC.work_has={st:3,t:"May work experience ka na ba?",h:"Kasama ang part-time, internship, at freelance.",yn:1,yes:function(){S.wi=S.work.length;return"w1"},no:function(){return"elem_has"}};
+SC.w1={st:3,t:"Saan ka nagtrabaho?",h:"Isang trabaho muna.",fs:[R("company","Pangalan ng kumpanya","ABC Company"),R("pos","Ano ang position mo?","Cashier")],work:1,nx:"w2"};
+SC.w2={st:3,t:"Ano ang ginawa mo doon?",h:"Kahit simple lang, ako na ang bahala sa ayos.",fs:[R("duty","Mga ginagawa mo","Hal. nag-asikaso ng customer, nag-ayos ng stocks",{area:1}),R("dur","Gaano ka katagal doon?","2 years, o Jan 2020 – Mar 2022")],work:1,nx:"work_more"};
+SC.work_more={st:3,t:"May isa ka pa bang trabaho dati?",h:"Uulitin natin hanggang sabihin mong wala na.",yn:1,yes:function(){S.wi=S.work.length;return"w1"},no:function(){return"elem_has"}};
+LV.forEach(function(L,i){
+  var id=L[0],n=L[1],nxt=i<2?LV[i+1][0]+"_has":"skills";
+  SC[id+"_has"]={st:4,t:"Nag-aral ka ba ng "+n+"?",h:"Pag-aaral mo",yn:1,yes:function(){return id+"_grad"},no:function(){delete S.edu[id];return nxt}};
+  SC[id+"_grad"]={st:4,t:"Nakapagtapos ka ba ng "+n+"?",h:"",yn:1,yes:function(){return id+"_y"},no:function(){return id+"_n"}};
+  var sch=R("school","Pangalan ng school","Name of school"),crs=R("course","Course","Hal. BS Accountancy");
+  SC[id+"_y"]={st:4,t:L[2]+": saan ka nagtapos?",h:"",fs:[sch].concat(id=="col"?[crs]:[],[R("year","Anong taon ka nagtapos?","2015",{v:"year"})]),edu:id,gr:1,nx:nxt};
+  SC[id+"_n"]={st:4,t:L[2]+": saan ka huling nag-aral?",h:"Okay lang kahit hindi ka nakatapos.",fs:[sch].concat(id=="col"?[crs]:[],[R("grade","Huling "+L[3]+" na natapos","Hal. 4",{}),R("year","Anong taon ka huling nag-aral?","2012",{v:"year"})]),edu:id,gr:0,nx:"skills"};
+});
+SC.skills={st:5,t:"Ano ang mga kaya mong gawin?",h:"Ilista lang, paghiwalayin ng comma.",fs:[R("skills","Skills","Hal. customer service, Excel, pag-type, pagluluto",{area:1})],nx:"lang"};
+SC.lang={st:5,t:"Anong mga language ang alam mo?",h:"",fs:[R("lang","Mga language","Tagalog, English (medyo), Spanish"),f("cert","May certificate o training? (pwedeng wala)",{area:1,ph:"Hal. First Aid Certificate"})],nx:"review"};
+SC.review={st:6,t:"Tapos na! Paki-check muna",h:"Kung may mali, pindutin ang Balik. Kung ok na, kopyahin at i-paste sa chat para ma-send sa akin.",rev:1};
+
+var app=document.getElementById("app"),pb=document.getElementById("pb");
+function e(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function val(sc,k){return(sc.work?S.work[S.wi]:sc.edu?S.edu[sc.edu]:S.a)&&(sc.work?S.work[S.wi]:sc.edu?S.edu[sc.edu]:S.a)[k]}
+function render(){
+  var sc=SC[cur];pb.style.width=Math.round(sc.st/(STG.length-1)*100)+"%";
+  var h=(sc.wel?"":'<div class="stg">'+STG[sc.st]+"</div>")+"<h1>"+e(sc.t)+"</h1>"+(sc.h?'<p class="hint">'+e(sc.h)+"</p>":"");
+  var bk=hist.length?'<button class="g" id="bk">← Balik</button>':"";
+  if(sc.wel)h+='<div class="row"><button class="p" id="nx">Simulan</button></div>';
+  else if(sc.yn)h+='<div class="yn"><button class="p" id="y">Oo</button><button id="n">Wala</button></div><div class="row">'+bk+"</div>";
+  else if(sc.ch)h+=sc.opts.map(function(o,i){return'<button class="c'+(S.a[sc.ch]==o?" on":"")+'" data-i="'+i+'">'+e(o)+"</button>"}).join("")+'<div class="row">'+bk+"</div>";
+  else if(sc.rev)h+='<pre id="sum">'+e(summary())+'</pre><div class="ok" id="ok"></div><div class="row">'+bk+'<button class="p" id="cp">Kopyahin ang sagot ko</button>'+(navigator.share?'<button id="sh">I-share</button>':"")+'</div>';
+  else{
+    sc.fs.forEach(function(x,i){var v=val(sc,x.k);
+      h+='<div class="f"><label for="f'+i+'">'+e(x.l)+"</label>"+(x.area?'<textarea id="f'+i+'" placeholder="'+e(x.ph||"")+'">'+e(v)+"</textarea>":'<input id="f'+i+'" type="'+(x.type||"text")+'" placeholder="'+e(x.ph||"")+'" value="'+e(v)+'">')+'</div><div class="er" id="e'+i+'"></div>'});
+    h+='<div class="row">'+bk+'<button class="p" id="nx">Sunod</button></div>';
+  }
+  app.innerHTML=h;app.parentNode.style.animation="none";void app.offsetWidth;app.parentNode.style.animation="";
+  var b=document.getElementById("bk");if(b)b.onclick=back;
+  if(sc.wel)document.getElementById("nx").onclick=function(){go(sc.nx)};
+  else if(sc.yn){document.getElementById("y").onclick=function(){go(sc.yes())};document.getElementById("n").onclick=function(){go(sc.no())}}
+  else if(sc.ch)app.querySelectorAll(".c").forEach(function(c){c.onclick=function(){S.a[sc.ch]=sc.opts[+c.dataset.i];go(sc.nx)}});
+  else if(sc.rev){document.getElementById("cp").onclick=copy;var sh=document.getElementById("sh");if(sh)sh.onclick=function(){navigator.share({text:summary()}).catch(function(){})}}
+  else{document.getElementById("nx").onclick=submit;var i0=document.getElementById("f0");if(i0&&i0.tagName=="INPUT")i0.focus({preventScroll:true});
+    app.querySelectorAll("input").forEach(function(i){i.onkeydown=function(ev){if(ev.key=="Enter")submit()}})}
+}
+function go(id){hist.push(JSON.stringify({S:S,cur:cur}));cur=id;render()}
+function back(){var p=JSON.parse(hist.pop());S=p.S;cur=p.cur;render()}
+function pd(v){var m=v.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s*(\d{4})$/),i=m?MO.indexOf(m[1].toLowerCase()):-1;return i<0?null:{i:i,d:+m[2],y:+m[3]}}
+function check(x,v){
+  if(x.req&&!v)return"Kailangan itong sagutan.";
+  if(!v)return"";
+  if(x.v=="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return"Mukhang mali ang email. Paki-check.";
+  if(x.v=="age"&&(isNaN(+v)||+v<10||+v>100))return"Numero lang po, hal. 25";
+  if(x.v=="year"&&!/^(19|20)\d\d$/.test(v))return"Taon lang po, hal. 2015";
+  if(x.v=="bday"){var p=pd(v);if(!p)return"I-type ng ganito: August 1, 2003";var d=new Date(p.y,p.i,p.d);if(d.getMonth()!=p.i||d>new Date())return"Mukhang mali ang petsa."}
+  return"";
+}
+function submit(){
+  var sc=SC[cur],ok=true,out={};
+  sc.fs.forEach(function(x,i){var v=document.getElementById("f"+i).value.trim(),m=check(x,v);document.getElementById("e"+i).textContent=m;if(m)ok=false;out[x.k]=v});
+  if(!ok)return;
+  if(out.bday){var p=pd(out.bday);out.bday=MO[p.i][0].toUpperCase()+MO[p.i].slice(1)+" "+p.d+", "+p.y}
+  hist.push(JSON.stringify({S:S,cur:cur}));
+  if(sc.work)S.work[S.wi]=Object.assign(S.work[S.wi]||{},out);
+  else if(sc.edu){out.gr=sc.gr;S.edu[sc.edu]=out}
+  else Object.assign(S.a,out);
+  cur=sc.nx;render();
+}
+function summary(){
+  var a=S.a,L=["RESUME INFORMATION","","Full name: "+a.name,"Age: "+a.age,"Birthday: "+a.bday,"Nationality: "+a.nat,"Email: "+a.email,"Phone: "+a.phone,"Location: "+a.loc,"",
+  "Applying for: "+a.role,"Experience level: "+a.level,"","WORK EXPERIENCE"];
+  if(S.work.length)S.work.forEach(function(w,i){L.push((i+1)+". "+w.pos+" at "+w.company,"   Duration: "+w.dur,"   Duties: "+w.duty)});else L.push("None");
+  L.push("","EDUCATION");var any=0;
+  LV.forEach(function(l){var d=S.edu[l[0]];if(!d)return;any=1;
+    L.push(l[2]+": "+d.school+(d.course?" ("+d.course+")":"")+(d.gr?", graduated "+d.year:", did not graduate. Last "+l[3]+": "+d.grade+", last studied "+d.year))});
+  if(!any)L.push("None");
+  L.push("","Skills: "+a.skills,"Languages: "+a.lang,"Certificates: "+(a.cert||"-"));
+  return L.join("\n");
+}
+function copy(){
+  var ok=document.getElementById("ok");
+  function done(){ok.textContent="Na-copy na! I-paste mo na sa chat at i-send sa akin."}
+  function fb(){var r=document.createRange();r.selectNodeContents(document.getElementById("sum"));var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");done()}catch(x){ok.textContent="Naka-select na ang text. Paki-copy po."}}
+  try{navigator.clipboard.writeText(summary()).then(done,fb)}catch(x){fb()}
+}
+render();
+</script>
+</body>
+</html>
